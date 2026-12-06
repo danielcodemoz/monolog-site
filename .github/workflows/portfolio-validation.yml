@@ -1,0 +1,41 @@
+# Validation only. No deployment, production database or production secret.
+name: Portfolio validation
+on:
+  push:
+    branches: ['codex/portfolio-validation-hold-20261206']
+  pull_request:
+    branches: ['master']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: portfolio-validation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validation:
+    name: monolog-site PHP baseline
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CI: 'true'
+      COMPOSE_PROJECT_NAME: portfolio-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, curl, pdo_mysql, pdo_sqlite, sqlite3, gd, intl, zip, dom, xml, fileinfo
+          coverage: none
+      - name: Refuse checkout-local credentials
+        run: |
+          set -euo pipefail
+          for f in .env .env.local .env.production config/config.local.php; do
+            test ! -e "$f" || { echo "Unexpected local configuration: $f"; exit 1; }
+          done
+          # The runner is disposable; no production config or volumes are attached.
+      - name: PHP syntax on tracked code
+        run: |
+          set -euo pipefail
+          git ls-files -z '*.php' | xargs -0 -r -n1 php -l
