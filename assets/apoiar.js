@@ -1,4 +1,4 @@
-/*! DanielPro Apoiar v3.1 | PT + EN | Shared support panel */
+/*! DanielPro Apoiar v3.2 | PT + EN | Shared support panel */
 (function () {
   'use strict';
   if (window.__dpApoiar) return; window.__dpApoiar = 1;
@@ -26,7 +26,7 @@
     back: 'Back', close: 'Close', other: 'Other options', more: 'Support page',
     copy: 'Copy email', copied: 'Copied!', manual: 'Select and copy the email address below.',
     open: 'Open', kofi: 'One-time support', patreon: 'Join the community',
-    liberapay: 'Pledges only', gumroad: 'Digital products'
+    liberapay: 'Recurring support', gumroad: 'Digital products'
   }, pt: {
     btn: 'Apoiar', title: 'Apoiar o projecto', sub: 'Ajuda-me a manter estes projectos gratuitos.',
     paid: 'Ajuda-me a continuar a melhorar este projecto.', note: 'O apoio é voluntário e não substitui a subscrição de um plano.',
@@ -34,7 +34,7 @@
     back: 'Voltar', close: 'Fechar', other: 'Outras opções', more: 'Página de apoio',
     copy: 'Copiar e-mail', copied: 'Copiado!', manual: 'Selecciona e copia o endereço abaixo.',
     open: 'Abrir', kofi: 'Apoio pontual', patreon: 'Comunidade',
-    liberapay: 'Só promessas de apoio', gumroad: 'Produtos digitais'
+    liberapay: 'Apoio recorrente', gumroad: 'Produtos digitais'
   }};
   var T = TX.pt;
   function lang() { T = /^en/i.test(document.documentElement.lang || '') ? TX.en : TX.pt; return T; }
