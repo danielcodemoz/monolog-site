@@ -32,6 +32,8 @@ $proofs = ['offline','aes','windows','account'];
 <html lang="pt">
 <head>
 <meta charset="utf-8">
+  <meta name="referrer" content="strict-origin">
+  <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e(t($DATA,'meta.title')) ?></title>
 <meta name="description" content="<?= e(t($DATA,'meta.description')) ?>">
@@ -275,6 +277,6 @@ $proofs = ['offline','aes','windows','account'];
 })();
 </script>
 
-<script defer src="/dp-site.js?v=2"></script>
+<script defer src="/dp-site.js?v=3"></script>
 </body>
 </html>
