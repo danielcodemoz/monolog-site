@@ -250,7 +250,7 @@ $proofs = ['offline','aes','windows','account'];
     <p class="foot-meta" data-apoiar></p>
   </div>
 </footer>
-<script data-accent="#3F5C45" data-variant="free" src="/assets/apoiar.js?v=2.6.rollout" data-theme="light" defer></script>
+<script data-accent="#3F5C45" data-variant="free" src="/assets/apoiar.js?v=3.0.0" data-theme="light" defer></script>
 
 <script>
 (function () {
@@ -275,5 +275,6 @@ $proofs = ['offline','aes','windows','account'];
 })();
 </script>
 
+<script defer src="/dp-site.js?v=1"></script>
 </body>
 </html>
