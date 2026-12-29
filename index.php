@@ -279,6 +279,6 @@ $proofs = ['offline','aes','windows','account'];
 </script>
 
 <script defer src="/dp-site.js?v=3"></script>
-<script defer src="win-guide.js?v=1"></script>
+<script defer src="win-guide.js?v=2"></script>
 </body>
 </html>
