@@ -51,6 +51,7 @@ $proofs = ['offline','aes','windows','account'];
 <link rel="preload" href="/assets/fonts/fraunces-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/hero-3d.webp?v=2" as="image" fetchpriority="high">
 <link rel="stylesheet" href="/css/site.css?v=983a83ea">
+<link rel="stylesheet" href="win-guide.css?v=1">
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -276,5 +277,6 @@ $proofs = ['offline','aes','windows','account'];
 </script>
 
 <script defer src="/dp-site.js?v=1"></script>
+<script defer src="win-guide.js?v=1"></script>
 </body>
 </html>
