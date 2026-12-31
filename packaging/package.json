@@ -1,0 +1,31 @@
+{
+  "name": "monolog",
+  "description": "Monolog",
+  "version": "1.0.1",
+  "author": "DanielPro",
+  "build": {
+    "appId": "app.monolog.desktop",
+    "productName": "Monolog",
+    "compression": "maximum",
+    "electronVersion": "39.8.10",
+    "win": {
+      "icon": "monolog.ico",
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "monolog.ico",
+      "uninstallerIcon": "monolog.ico",
+      "installerHeaderIcon": "monolog.ico",
+      "installerHeader": "monolog-header.bmp",
+      "installerSidebar": "monolog-sidebar.bmp",
+      "uninstallerSidebar": "monolog-sidebar.bmp",
+      "artifactName": "Monolog-1.0.1-setup.exe",
+      "shortcutName": "Monolog",
+      "uninstallDisplayName": "Monolog",
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true
+    }
+  }
+}
