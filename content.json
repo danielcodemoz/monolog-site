@@ -21,8 +21,8 @@
     "title_em": "Só no teu computador.",
     "lead": "Monolog é um diário para Windows que nunca pede conta, nunca liga à nuvem e nunca manda as tuas páginas para lado nenhum. Escreves. O disco guarda. O cofre AES tranca. Acabou.",
     "cta": "Descarregar para Windows",
-    "cta_href": "/download/Monolog-1.0.0-setup.exe",
-    "cta_note": "Monolog-1.0.0-setup.exe · também há versão portable",
+    "cta_href": "/packages/Monolog-1.0.1-setup.exe",
+    "cta_note": "Monolog-1.0.1-setup.exe · também há versão portable",
     "scroll": "Ver o programa"
   },
   "proof": {
@@ -88,8 +88,8 @@
     "title": "Leva o caderno para o disco.",
     "lead": "Instalador clássico. Sem criar utilizador. Sem cartão. Abres o setup, e o journal passa a ser uma pasta no teu computador — não um sítio na internet.",
     "cta": "Descarregar Monolog 1.0",
-    "cta_href": "/download/Monolog-1.0.0-setup.exe",
-    "file": "Monolog-1.0.0-setup.exe",
+    "cta_href": "/packages/Monolog-1.0.1-setup.exe",
+    "file": "Monolog-1.0.1-setup.exe",
     "note": "Também existe versão portable: o journal vai no pen, se for preciso.",
     "reqs": "Windows. Sem conta. Sem nuvem. Sem permissão a um servidor."
   },
