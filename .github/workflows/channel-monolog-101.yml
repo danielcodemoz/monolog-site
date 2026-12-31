@@ -1,0 +1,30 @@
+name: Verificar monolog 1.0.1
+on:
+  push:
+    branches: [codex/channel-monolog-101]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'danielcodemoz/monolog-site' && github.actor == 'danielcodemoz'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ba9cb54e7b5ff18664a882b229974528740418da
+      - name: Verify the tested packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/52972981310 --jq .head_sha)" = "317b122a58897984693e6a9870a70a49524a75f2"
+          test "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/52972981310 --jq .conclusion)" = success
+          gh run download 52972981310 -n setup -D products
+          echo '3f0e306ecebcf53942b27eb220f813d77391a0dd0e538946301893f1499a7440  products/Monolog-1.0.1-setup.exe' | sha256sum -c -
+          mkdir -p packages
+          cp products/Monolog-1.0.1-setup.exe packages/
+          git add -f packages/Monolog-1.0.1-setup.exe
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Adicionar instalador Windows 1.0.1 verificado"
+          git push origin HEAD:refs/heads/codex/channel-monolog-101-files
