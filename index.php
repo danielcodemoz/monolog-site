@@ -7,6 +7,17 @@ if (!is_array($DATA)) {
     echo 'content.json ilegível';
     exit;
 }
+// Retire the previous setup link without replacing edited live copy.
+foreach (['hero', 'download'] as $block) {
+    if (($DATA[$block]['cta_href'] ?? '') === '/download/Monolog-1.0.0-setup.exe') {
+        $DATA[$block]['cta_href'] = '/packages/Monolog-1.0.1-setup.exe';
+        foreach (['cta_note', 'file'] as $field) {
+            if (isset($DATA[$block][$field]) && is_string($DATA[$block][$field])) {
+                $DATA[$block][$field] = str_replace('Monolog-1.0.0-setup.exe', 'Monolog-1.0.1-setup.exe', $DATA[$block][$field]);
+            }
+        }
+    }
+}
 function e(?string $s): string {
     return htmlspecialchars((string)$s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
@@ -39,7 +50,7 @@ function galleryText(array $data, string $key, string $fallback): string {
 function p(array $c, string $path): string {
     return nl2br(e(t($c, $path)), false);
 }
-$dl = t($DATA, 'hero.cta_href') ?: '/download/Monolog-1.0.0-setup.exe';
+$dl = t($DATA, 'hero.cta_href') ?: '/packages/Monolog-1.0.1-setup.exe';
 $dl2 = t($DATA, 'download.cta_href') ?: $dl;
 $canon = 'https://monolog.danielpro.dev/';
 $features = ['home','entries','tasks','habits','calendar','starred','archive','quotes','import','folders'];
@@ -110,7 +121,7 @@ $proofs = ['offline','aes','windows','account'];
         <a class="btn btn-lg" href="<?= e($dl) ?>"><span data-en="Download for Windows"><?= e(t($DATA,'hero.cta')) ?></span></a>
         <a class="scroll" href="#programa"><span data-en="See the app"><?= e(t($DATA,'hero.scroll')) ?></span></a>
       </div>
-      <p class="cta-note"><span data-en="Monolog-1.0.0-setup.exe · portable version also available"><?= e(t($DATA,'hero.cta_note')) ?></span></p>
+      <p class="cta-note"><span data-en="Monolog-1.0.1-setup.exe · portable version also available"><?= e(t($DATA,'hero.cta_note')) ?></span></p>
     </div>
   </section>
 
