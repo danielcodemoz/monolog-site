@@ -20,6 +20,22 @@ function t(array $c, string $path): string {
     }
     return is_string($v) ? $v : '';
 }
+// O conteúdo editado no servidor mantém prioridade sobre as legendas da nova galeria.
+function galleryText(array $data, string $key, string $fallback): string {
+    static $original = [
+        'kicker' => 'O programa, não um mockup inventado',
+        'title' => 'Abres. Escreves. Fecha.',
+        'lead' => 'Ecrãs reais do Monolog. Sem frases tuas à mostra — só a casa onde elas vivem.',
+        'home_caption' => 'Home — o olhar calmo: notas, sequência, humores. Sem as tuas páginas à mostra.',
+        'vault_caption' => 'Cofre — o journal trancado. Palavra-passe mestra ou PIN. O resto fica papel.',
+        'calendar_caption' => 'Calendário de humores — o mês em quadrados. Só o clima do dia, sem o texto das noites.',
+        'settings_caption' => 'Definições — idioma, tema papel, atalhos. O programa é teu, no teu PC.',
+        'quotes_caption' => 'Citações — um sítio para frases. As que vês aqui são do próprio Monolog, não do teu caderno.',
+        'tasks_caption' => 'Tarefas — lista de hoje, temporizador de foco, vazio à espera. Sem os nomes das tuas pastas.',
+    ];
+    $saved = t($data, 'shots.' . $key);
+    return e($saved === '' || $saved === ($original[$key] ?? '') ? $fallback : $saved);
+}
 function p(array $c, string $path): string {
     return nl2br(e(t($c, $path)), false);
 }
@@ -52,7 +68,7 @@ $proofs = ['offline','aes','windows','account'];
 <link rel="apple-touch-icon" href="/assets/apple-touch.png">
 <link rel="preload" href="/assets/fonts/fraunces-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/hero-3d.webp?v=2" as="image" fetchpriority="high">
-<link rel="stylesheet" href="/css/site.css?v=album31">
+<link rel="stylesheet" href="/css/site.css?v=journal-tour1">
 <link rel="stylesheet" href="win-guide.css?v=1">
 </head>
 <body>
@@ -111,52 +127,74 @@ $proofs = ['offline','aes','windows','account'];
 
   <section class="section" id="programa">
     <div class="wrap">
-      <p class="kicker"><span data-en="The real app — not a made-up mockup"><?= e(t($DATA,'shots.kicker')) ?></span></p>
-      <h2><span data-en="Open. Write. Close."><?= e(t($DATA,'shots.title')) ?></span></h2>
-      <p class="lead"><?= p($DATA,'shots.lead') ?></p>
+      <p class="kicker" data-en="Inside Monolog"><?= galleryText($DATA, 'kicker', 'Por dentro do Monolog') ?></p>
+      <h2 data-en="A day in your journal."><?= galleryText($DATA, 'title', 'Um dia no teu diário.') ?></h2>
+      <figure class="journal-film" id="demonstracao">
+        <figcaption>
+          <span class="film-copy" id="film-caption"><span data-en="Pick up your last note.">Retoma a última nota.</span>
+            <span hidden data-en="Write about your day.">Escreve sobre o teu dia.</span>
+            <span hidden data-en="Explore your mood calendar.">Consulta o calendário de humores.</span>
+            <span hidden data-en="Check off a task.">Marca uma tarefa como concluída.</span>
+            <span hidden data-en="Lock your journal when you leave.">Bloqueia o diário ao sair.</span></span>
+          <span class="film-time" aria-hidden="true">00:00 / 00:20</span>
+        </figcaption>
+        <video muted playsinline loop preload="none" controls width="1440" height="900"
+          src="/assets/tour/diario.mp4" poster="/assets/tour/home.webp"
+          aria-label="Monolog" aria-describedby="film-caption"></video>
+        <div class="film-ui" hidden>
+          <div class="film-progress"><div></div></div>
+          <div class="film-buttons">
+            <button type="button" class="film-toggle" aria-label="Reproduzir">▶</button>
+            <div class="chapters"><button type="button" data-start="0" data-en="Home">Início</button>
+              <button type="button" data-start="4" data-en="Writing">Escrita</button>
+              <button type="button" data-start="8" data-en="Moods">Humores</button>
+              <button type="button" data-start="12" data-en="Tasks">Tarefas</button>
+              <button type="button" data-start="16" data-en="Vault">Cofre</button></div>
+            <button type="button" class="film-full" aria-label="Ecrã inteiro">
+              <svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg>
+            </button>
+          </div>
+        </div>
+      </figure>
+      <p class="film-note" data-en="Illustrated tour with sample entries · 20 seconds"><?= galleryText($DATA, 'lead', 'Demonstração com entradas de exemplo · 20 segundos') ?></p>
+      <h3 class="album-title" data-en="Explore the app">Explora a aplicação</h3>
       <p class="album-hint" data-en="Select a screen to enlarge it.">Escolhe uma captura para a ampliar.</p>
       <div class="shots-grid">
         <figure class="shot">
           <div class="chrome">
-            <div class="chrome-b" aria-hidden="true"><i></i><i></i><i></i> <?= e(t($DATA,'nav.brand')) ?></div>
-            <img src="/assets/pub-home.webp?v=2" width="1279" height="1088" alt="<?= e(t($DATA,'alts.home')) ?>" loading="lazy" decoding="async">
+            <img src="/assets/tour/home.webp" width="1440" height="900" alt="Monolog · Início" data-alt-en="Monolog · Home" loading="lazy" decoding="async">
           </div>
-          <figcaption><?= e(t($DATA,'shots.home_caption')) ?></figcaption>
+          <figcaption><strong data-en="Home">Início</strong><span data-en="Resume a recent note or start a new page."><?= galleryText($DATA, 'home_caption', 'Retoma uma nota recente ou começa uma nova página.') ?></span></figcaption>
         </figure>
         <figure class="shot">
           <div class="chrome">
-            <div class="chrome-b" aria-hidden="true"><i></i><i></i><i></i> <?= e(t($DATA,'nav.brand')) ?></div>
-            <img src="/assets/pub-calendar.webp?v=2" width="1600" height="953" alt="<?= e(t($DATA,'alts.calendar')) ?>" loading="lazy" decoding="async">
+            <img src="/assets/tour/calendar.webp" width="1440" height="900" alt="Monolog · Calendário de humores" data-alt-en="Monolog · Mood calendar" loading="lazy" decoding="async">
           </div>
-          <figcaption><?= e(t($DATA,'shots.calendar_caption')) ?></figcaption>
+          <figcaption><strong data-en="Mood calendar">Calendário de humores</strong><span data-en="See how you felt throughout the month."><?= galleryText($DATA, 'calendar_caption', 'Vê como te sentiste ao longo do mês.') ?></span></figcaption>
         </figure>
         <figure class="shot">
           <div class="chrome">
-            <div class="chrome-b" aria-hidden="true"><i></i><i></i><i></i> <?= e(t($DATA,'nav.brand')) ?></div>
-            <img src="/assets/pub-quotes.webp?v=2" width="1600" height="953" alt="<?= e(t($DATA,'alts.quotes')) ?>" loading="lazy" decoding="async">
+            <img src="/assets/tour/quotes.webp" width="1440" height="900" alt="Monolog · Citações" data-alt-en="Monolog · Quotes" loading="lazy" decoding="async">
           </div>
-          <figcaption><?= e(t($DATA,'shots.quotes_caption')) ?></figcaption>
+          <figcaption><strong data-en="Quotes">Citações</strong><span data-en="Keep favourite quotes and search by author."><?= galleryText($DATA, 'quotes_caption', 'Guarda as tuas frases preferidas e pesquisa por autor.') ?></span></figcaption>
         </figure>
         <figure class="shot">
           <div class="chrome">
-            <div class="chrome-b" aria-hidden="true"><i></i><i></i><i></i> <?= e(t($DATA,'nav.brand')) ?></div>
-            <img src="/assets/pub-tasks.webp?v=2" width="1600" height="1230" alt="<?= e(t($DATA,'alts.tasks')) ?>" loading="lazy" decoding="async">
+            <img src="/assets/tour/tasks.webp" width="1440" height="900" alt="Monolog · Tarefas" data-alt-en="Monolog · Tasks" loading="lazy" decoding="async">
           </div>
-          <figcaption><?= e(t($DATA,'shots.tasks_caption')) ?></figcaption>
+          <figcaption><strong data-en="Tasks">Tarefas</strong><span data-en="Plan the day and start a focus session."><?= galleryText($DATA, 'tasks_caption', 'Organiza o dia e inicia uma sessão de foco.') ?></span></figcaption>
         </figure>
         <figure class="shot">
           <div class="chrome">
-            <div class="chrome-b" aria-hidden="true"><i></i><i></i><i></i> <?= e(t($DATA,'nav.brand')) ?></div>
-            <img src="/assets/pub-settings.webp?v=2" width="927" height="640" alt="<?= e(t($DATA,'alts.settings')) ?>" loading="lazy" decoding="async">
+            <img src="/assets/tour/settings.webp" width="1440" height="900" alt="Monolog · Definições" data-alt-en="Monolog · Settings" loading="lazy" decoding="async">
           </div>
-          <figcaption><?= e(t($DATA,'shots.settings_caption')) ?></figcaption>
+          <figcaption><strong data-en="Settings">Definições</strong><span data-en="Choose the language and look of your journal."><?= galleryText($DATA, 'settings_caption', 'Escolhe o idioma e o tema do teu caderno.') ?></span></figcaption>
         </figure>
         <figure class="shot">
           <div class="chrome">
-            <div class="chrome-b" aria-hidden="true"><i></i><i></i><i></i> <?= e(t($DATA,'nav.brand')) ?></div>
-            <img src="/assets/pub-vault.webp?v=3" width="1400" height="1134" alt="<?= e(t($DATA,'alts.vault')) ?>" loading="lazy" decoding="async">
+            <img src="/assets/tour/vault.webp" width="1440" height="900" alt="Monolog · Cofre" data-alt-en="Monolog · Vault" loading="lazy" decoding="async">
           </div>
-          <figcaption><?= e(t($DATA,'shots.vault_caption')) ?></figcaption>
+          <figcaption><strong data-en="Vault">Cofre</strong><span data-en="Lock your journal with a password or PIN."><?= galleryText($DATA, 'vault_caption', 'Bloqueia o diário com palavra-passe ou PIN.') ?></span></figcaption>
         </figure>
       </div>
     </div>
@@ -325,6 +363,7 @@ $proofs = ['offline','aes','windows','account'];
 })();
 </script>
 
+<script defer src="/assets/journal-tour.js?v=1"></script>
 <script defer src="/dp-site.js?v=3"></script>
 <script defer src="win-guide.js?v=2"></script>
 </body>
