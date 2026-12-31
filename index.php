@@ -366,5 +366,6 @@ $proofs = ['offline','aes','windows','account'];
 <script defer src="/assets/journal-tour.js?v=1"></script>
 <script defer src="/dp-site.js?v=3"></script>
 <script defer src="win-guide.js?v=2"></script>
+<script defer src="./experience.js?v=1"></script>
 </body>
 </html>
