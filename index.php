@@ -52,7 +52,7 @@ $proofs = ['offline','aes','windows','account'];
 <link rel="apple-touch-icon" href="/assets/apple-touch.png">
 <link rel="preload" href="/assets/fonts/fraunces-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/hero-3d.webp?v=2" as="image" fetchpriority="high">
-<link rel="stylesheet" href="/css/site.css?v=983a83ea">
+<link rel="stylesheet" href="/css/site.css?v=album31">
 <link rel="stylesheet" href="win-guide.css?v=1">
 </head>
 <body>
@@ -114,8 +114,9 @@ $proofs = ['offline','aes','windows','account'];
       <p class="kicker"><span data-en="The real app — not a made-up mockup"><?= e(t($DATA,'shots.kicker')) ?></span></p>
       <h2><span data-en="Open. Write. Close."><?= e(t($DATA,'shots.title')) ?></span></h2>
       <p class="lead"><?= p($DATA,'shots.lead') ?></p>
+      <p class="album-hint" data-en="Select a screen to enlarge it.">Escolhe uma captura para a ampliar.</p>
       <div class="shots-grid">
-        <figure class="shot featured">
+        <figure class="shot">
           <div class="chrome">
             <div class="chrome-b" aria-hidden="true"><i></i><i></i><i></i> <?= e(t($DATA,'nav.brand')) ?></div>
             <img src="/assets/pub-home.webp?v=2" width="1279" height="1088" alt="<?= e(t($DATA,'alts.home')) ?>" loading="lazy" decoding="async">
@@ -153,13 +154,59 @@ $proofs = ['offline','aes','windows','account'];
         <figure class="shot">
           <div class="chrome">
             <div class="chrome-b" aria-hidden="true"><i></i><i></i><i></i> <?= e(t($DATA,'nav.brand')) ?></div>
-            <img src="/assets/pub-vault.webp?v=3" width="1400" height="834" alt="<?= e(t($DATA,'alts.vault')) ?>" loading="lazy" decoding="async">
+            <img src="/assets/pub-vault.webp?v=3" width="1400" height="1134" alt="<?= e(t($DATA,'alts.vault')) ?>" loading="lazy" decoding="async">
           </div>
           <figcaption><?= e(t($DATA,'shots.vault_caption')) ?></figcaption>
         </figure>
       </div>
     </div>
   </section>
+
+  <dialog id="viewer" aria-labelledby="viewer-label">
+    <div class="viewer-bar">
+      <strong id="viewer-label"></strong>
+      <button type="button" data-step="-1" aria-label="Anterior">←</button>
+      <button type="button" data-step="1" aria-label="Seguinte">→</button>
+      <button type="button" data-close aria-label="Fechar">×</button>
+    </div>
+    <img alt="">
+  </dialog>
+  <script>
+  (() => {
+    const viewer = document.querySelector('#viewer');
+    if (!viewer.showModal) return;
+    const photo = viewer.querySelector('img');
+    const shots = [...document.querySelectorAll('.shot img')];
+    let current = 0;
+    function show(index) {
+      current = (index + shots.length) % shots.length;
+      const img = shots[current];
+      photo.src = img.src;
+      photo.alt = img.alt;
+      document.getElementById('viewer-label').textContent = (current + 1) + ' / ' + shots.length + ' · Monolog';
+      const labels = document.documentElement.lang === 'en' ? ['Previous', 'Next', 'Close'] : ['Anterior', 'Seguinte', 'Fechar'];
+      viewer.querySelectorAll('button').forEach((btn, i) => btn.setAttribute('aria-label', labels[i]));
+      if (!viewer.open) viewer.showModal();
+    }
+    shots.forEach((img, i) => {
+      const open = document.createElement('button');
+      open.type = 'button';
+      open.className = 'shot-open';
+      open.setAttribute('aria-haspopup', 'dialog');
+      img.replaceWith(open);
+      open.append(img);
+      open.onclick = () => show(i);
+    });
+    viewer.querySelectorAll('[data-step]').forEach(btn => btn.onclick = () => show(current + Number(btn.dataset.step)));
+    viewer.onkeydown = event => {
+      if (event.key === 'ArrowLeft') show(current - 1);
+      if (event.key === 'ArrowRight') show(current + 1);
+    };
+    viewer.onclick = event => {
+      if (event.target === viewer || event.target.hasAttribute('data-close')) viewer.close();
+    };
+  })();
+  </script>
 
   <section class="section features" id="funcionalidades">
     <div class="wrap">
